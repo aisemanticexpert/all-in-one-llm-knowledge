@@ -1,0 +1,37 @@
+# Usage (from the repository root, after creating .env):
+#   docker compose build
+#   docker compose run --rm book python smoke_test.py
+#   docker compose run --rm book python ch07_structured/claims_agent.py
+#   docker compose up events            # Chapter 14 server on http://localhost:8000
+#   docker compose run --rm book python ch14_events/send_events.py   (second terminal)
+services:
+  book:
+    build: .
+    image: all-in-one-llm-knowledge
+    env_file: .env
+    environment:
+      APP_URL: http://events:8000
+    volumes:
+      - .:/app            # edit code on your machine, run it in the container
+    stdin_open: true      # interactive chapters (4, 11, 12) read from the keyboard
+    tty: true
+
+  events:
+    image: all-in-one-llm-knowledge
+    build: .
+    env_file: .env
+    working_dir: /app/ch14_events
+    command: uvicorn app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+
+  mock:
+    image: all-in-one-llm-knowledge
+    build: .
+    environment:
+      MOCKOAI_HOST: 0.0.0.0
+    command: python dev/mock_openai_server.py
+    ports:
+      - "8765:8765"

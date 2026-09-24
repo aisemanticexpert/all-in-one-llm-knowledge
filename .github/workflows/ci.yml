@@ -1,0 +1,37 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: sk-test
+      OPENAI_BASE_URL: http://127.0.0.1:8765/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt && pip install -e .
+      - name: Compile every program
+        run: python -m compileall -q .
+      - name: Offline programs
+        run: |
+          cd ch01_basics && python bigram.py && cd ..
+          cd ch02_transformer && python cosine.py && python attention.py && cd ..
+          cd ch03_generation && python sampling.py && cd ..
+          cd ch05_tools && python tools.py && cd ..
+      - name: Start mock OpenAI server
+        run: |
+          python dev/mock_openai_server.py &
+          sleep 3
+      - name: Project programs against the mock
+        run: |
+          python smoke_test.py
+          cd ch07_structured && python claims_agent.py && cd ..
+          cd ch08_rag_citations && python rag_agent.py && cd ..
+          cd ch09_react && python react_agent.py && cd ..
+          cd ch10_orchestration && python orchestrator.py && cd ..
+          cd ch13_router && python router.py && cd ..
+          cd ch15_debate && python debate.py && cd ..
+          cd ch16_reflection && python reflect.py && cd ..
+          cd ch17_production && python app.py && cd ..

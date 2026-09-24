@@ -1,0 +1,8 @@
+openai>=2
+pydantic>=2
+numpy>=1.26
+python-dotenv>=1.0
+tiktoken>=0.7
+fastapi>=0.110      # Chapter 14 and the offline mock server
+uvicorn>=0.29       # Chapter 14 and the offline mock server
+httpx>=0.27         # Chapter 14 event sender

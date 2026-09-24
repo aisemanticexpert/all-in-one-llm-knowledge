@@ -1,0 +1,15 @@
+[project]
+name = "all-in-one-llm-knowledge"
+version = "1.0.0"
+description = "Companion code for the book 'ALL in One LLM Knowledge' by Rajesh Kumar Gupta"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Rajesh Kumar Gupta" }]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# Installs the shared helper so `from llm import ...` works from every chapter folder.
+py-modules = ["llm"]

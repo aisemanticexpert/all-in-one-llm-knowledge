@@ -1,0 +1,17 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# files the programs create when they run
+*.db
+*.jsonl
+*.npy
+traces.json
+registry.json
+ch06_rag/policies_index.json
+.DS_Store
+.idea/
+.vscode/
+.git/

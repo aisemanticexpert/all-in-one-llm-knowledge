@@ -1,0 +1,30 @@
+# A prompt in the library: name + immutable versions + movable labels.
+# Never edit a published version. Add a new one and move a label.
+name: rag_answer
+description: Answer a customer question from retrieved policy text.
+labels:
+  production: 1      # what live traffic gets
+  staging: 2         # what the canary / QA environment gets
+versions:
+  - version: 1
+    created: 2026-11-02
+    author: rajesh
+    commit: first draft, background block, no citation rule
+    variables: [question, context]
+    template: |
+      You are a helpful insurance assistant.
+      Background:
+      {{context}}
+      Customer: {{question}}
+  - version: 2
+    created: 2026-11-20
+    author: rajesh
+    commit: label sources as Context, demand evidence and allow "I don't know"
+    variables: [question, context]
+    # short context -> question first is fine; with long documents put the question LAST
+    template: |
+      You are an insurance assistant. Answer ONLY from the context.
+      If the context does not contain the answer, say "I don't know".
+      Customer asks: {{question}}
+      Context:
+      {{context}}

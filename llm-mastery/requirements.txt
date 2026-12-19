@@ -1,0 +1,26 @@
+# Tested on Python 3.13, CPU only (Dec 2026). Lower versions of these
+# libraries may work, but these are the ones every chapter was run with.
+torch>=2.5
+numpy>=2.0
+transformers>=5.0
+tokenizers>=0.21
+peft>=0.15
+trl>=1.0
+datasets>=3.0
+accelerate>=1.0
+safetensors>=0.4
+scikit-learn>=1.5
+rank-bm25>=0.2.2
+networkx>=3.3
+rdflib>=7.0
+fastapi>=0.115
+uvicorn>=0.30
+httpx>=0.27
+mcp>=2.0          # Python MCP SDK v2 (FastMCP was renamed MCPServer)
+pydantic>=2.7
+PyYAML>=6.0
+pytest>=8.0
+
+# Optional, for real models on your own machine:
+# sentence-transformers   # EMBED_MODEL=BAAI/bge-small-en-v1.5
+# neo4j neo4j-graphrag    # chapter 32 against a real Neo4j

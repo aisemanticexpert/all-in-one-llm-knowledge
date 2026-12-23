@@ -1,0 +1,29 @@
+{
+  "holdings": [
+    {
+      "ticker": "ALFA",
+      "sector": "Technology",
+      "weight": 0.25
+    },
+    {
+      "ticker": "BYTE",
+      "sector": "Technology",
+      "weight": 0.25
+    },
+    {
+      "ticker": "BOND",
+      "sector": "Bonds",
+      "weight": 0.25
+    },
+    {
+      "ticker": "TIPS",
+      "sector": "Bonds",
+      "weight": 0.15
+    },
+    {
+      "ticker": "CASH",
+      "sector": "Cash",
+      "weight": 0.1
+    }
+  ]
+}

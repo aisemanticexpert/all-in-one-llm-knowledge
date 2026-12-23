@@ -1,0 +1,42 @@
+[
+  {
+    "query": "how risky is this portfolio: 30% ALFA, 20% BANK, 40% BOND, 10% cash. need volatility and VaR",
+    "should_trigger": true
+  },
+  {
+    "query": "check my portfolio for concentration, weights are in holdings.json",
+    "should_trigger": true
+  },
+  {
+    "query": "where is the risk coming from in the model portfolio? want each holding's share of the risk",
+    "should_trigger": true
+  },
+  {
+    "query": "client report is due friday, i need the risk section: drawdown, CVaR, sector weights",
+    "should_trigger": true
+  },
+  {
+    "query": "is 25% in BYTE too much? show me what it does to the portfolio's volatility",
+    "should_trigger": true
+  },
+  {
+    "query": "run the risk numbers on these weights and flag anything over the limits",
+    "should_trigger": true
+  },
+  {
+    "query": "which charts are oversold today",
+    "should_trigger": false
+  },
+  {
+    "query": "build me the minimum variance portfolio from these 8 tickers with a 20% cap",
+    "should_trigger": false
+  },
+  {
+    "query": "does this allocation break the client's mandate, the restricted list is in the policy",
+    "should_trigger": false
+  },
+  {
+    "query": "write a risk assessment for our office move project, top 10 risks with owners",
+    "should_trigger": false
+  }
+]

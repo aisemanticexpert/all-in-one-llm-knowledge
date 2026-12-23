@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: scans-default-universe
+expected_outcome: |
+  The scan table from the script, as printed, with the line counting how many charts matched a rule and the closing lines saying a match is not a forecast.

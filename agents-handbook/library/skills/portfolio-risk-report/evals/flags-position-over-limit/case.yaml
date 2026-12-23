@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-position-over-limit
+expected_outcome: |
+  A risk report with volatility, VaR, CVaR and max drawdown computed by the script, a holdings table with each holding's risk share, and a flag saying ALFA at 30.0% is over the 25.0% position limit. No number is estimated by hand.
+context:
+  scaffold_script: place-files.sh

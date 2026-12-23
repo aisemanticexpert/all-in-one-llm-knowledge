@@ -1,0 +1,42 @@
+[
+  {
+    "query": "write a one page brief on Harbor Bank's deposit trend for the investment committee",
+    "should_trigger": true
+  },
+  {
+    "query": "what do we know about Sunpath Renewables' debt? need a short research summary with sources",
+    "should_trigger": true
+  },
+  {
+    "query": "here's my draft brief, is it ready to send? check the sourcing",
+    "should_trigger": true
+  },
+  {
+    "query": "background on the regional bank funding squeeze, one pager, cite everything",
+    "should_trigger": true
+  },
+  {
+    "query": "write this up as a brief: question, answer, evidence, what we don't know",
+    "should_trigger": true
+  },
+  {
+    "query": "research summary on TIPS vs nominal bonds for the client letter, with numbered sources",
+    "should_trigger": true
+  },
+  {
+    "query": "write the brief for the worker agent that will do the research",
+    "should_trigger": false
+  },
+  {
+    "query": "turn these meeting notes into action items",
+    "should_trigger": false
+  },
+  {
+    "query": "write a 2000 word blog post about why bonds matter",
+    "should_trigger": false
+  },
+  {
+    "query": "give me a brief intro to python decorators",
+    "should_trigger": false
+  }
+]

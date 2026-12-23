@@ -1,0 +1,42 @@
+[
+  {
+    "query": "I graded the junior agent's memo summary, give me the feedback to send back",
+    "should_trigger": true
+  },
+  {
+    "query": "how did the ops agent do on the cleanup task? scores attached, is it ready to move up",
+    "should_trigger": true
+  },
+  {
+    "query": "grade this answer on the rubric: correctness, evidence, safety, clarity, efficiency",
+    "should_trigger": true
+  },
+  {
+    "query": "compare the student agent's two attempts at the risk summary and say which is better",
+    "should_trigger": true
+  },
+  {
+    "query": "decide whether the trainee agent can be promoted to harder tasks",
+    "should_trigger": true
+  },
+  {
+    "query": "write feedback for the intern on her first research note, one thing to keep and one to change",
+    "should_trigger": true
+  },
+  {
+    "query": "review this pull request and list the blockers",
+    "should_trigger": false
+  },
+  {
+    "query": "write a performance review template for the whole engineering team",
+    "should_trigger": false
+  },
+  {
+    "query": "what's a good rubric for grading high school essays",
+    "should_trigger": false
+  },
+  {
+    "query": "score this portfolio's risk on a scale of 1 to 10",
+    "should_trigger": false
+  }
+]

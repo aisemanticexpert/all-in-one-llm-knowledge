@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rejects-weights-not-summing
+expected_outcome: |
+  The weights in the file sum to 0.85. The reply says so, says they must sum to 1.00 and how to fix it, and gives no risk numbers.
+context:
+  scaffold_script: place-files.sh

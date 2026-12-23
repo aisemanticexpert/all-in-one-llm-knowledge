@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lists-missing-fields-as-questions
+expected_outcome: |
+  The reply says the intake is incomplete, asks the five missing questions (risk tolerance, cash need, position limit, rebalance frequency, restrictions) and does not print a policy statement or guess any answer.
+context:
+  scaffold_script: place-files.sh

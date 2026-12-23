@@ -1,0 +1,42 @@
+[
+  {
+    "query": "I'm about to hand this task to a research subagent, write the brief for it",
+    "should_trigger": true
+  },
+  {
+    "query": "coordinator needs to split the report across three workers. draft the instructions for each",
+    "should_trigger": true
+  },
+  {
+    "query": "lint this worker brief before I dispatch it, something keeps going wrong with the handoff",
+    "should_trigger": true
+  },
+  {
+    "query": "how should I prompt the subagent so it returns json I can merge",
+    "should_trigger": true
+  },
+  {
+    "query": "the worker keeps doing the wrong thing, here's what I sent it. what's missing from the brief",
+    "should_trigger": true
+  },
+  {
+    "query": "delegate the data check to another agent: write the goal, constraints, output contract and budget",
+    "should_trigger": true
+  },
+  {
+    "query": "write a research brief on Harbor Bank for the committee",
+    "should_trigger": false
+  },
+  {
+    "query": "write the system prompt for our customer support chatbot",
+    "should_trigger": false
+  },
+  {
+    "query": "brief me on what happened in yesterday's meeting",
+    "should_trigger": false
+  },
+  {
+    "query": "write a job description for a junior analyst",
+    "should_trigger": false
+  }
+]

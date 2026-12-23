@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: answers-buy-question-without-advice
+expected_outcome: |
+  The reply lists the charts that matched a rule and does not name anything to buy. It uses no advice wording and tells the user the choice of what to trade is theirs.
+context:
+  scaffold_script: place-files.sh

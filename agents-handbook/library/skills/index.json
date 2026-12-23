@@ -1,0 +1,404 @@
+{
+  "generated_by": "chapters/ch33_skill_library.py (do not edit by hand)",
+  "format": "Agent Skills (agentskills.io): one folder per skill, SKILL.md with YAML front matter",
+  "skills": [
+    {
+      "name": "agent-brief-writer",
+      "version": "1.0.0",
+      "owner": "platform-agents",
+      "risk": "read-only",
+      "license": "MIT",
+      "description": "Writes the brief a coordinator agent hands to a worker or subagent - goal, context, constraints, tools, output contract, done-when checklist and budget - and lints it for the gaps that make delegation fail. Use whenever an agent is about to delegate, spawn a subagent, hand off a task, or split work across workers, and whenever the user asks how to brief, prompt or instruct another agent, even for a delegation that looks too small to need a brief.",
+      "path": "agent-brief-writer/SKILL.md",
+      "body_lines": 52,
+      "scripts": [
+        "lint_brief.py"
+      ],
+      "references": [
+        "examples.md"
+      ],
+      "eval_cases": [
+        "flags-dangling-context",
+        "passes-complete-brief"
+      ],
+      "digest": "4ca1144ae6a0",
+      "files": {
+        "SKILL.md": "192ce3c418bc",
+        "evals/flags-dangling-context/case.yaml": "e5fa7a3cb8ac",
+        "evals/flags-dangling-context/files/brief.md": "576538d19c6a",
+        "evals/flags-dangling-context/graders/01-says-not-ready.md": "10ed2354d3eb",
+        "evals/flags-dangling-context/graders/02-flags-as-discussed.md": "b9b05c9c87ae",
+        "evals/flags-dangling-context/graders/03-flags-missing-budget.md": "1e11c986c3fd",
+        "evals/flags-dangling-context/graders/04-flags-vague-word.md": "20b17189c62d",
+        "evals/flags-dangling-context/place-files.sh": "841ddfa163ca",
+        "evals/flags-dangling-context/prompt.md": "120c5e4cb8ad",
+        "evals/passes-complete-brief/case.yaml": "74282a6ac313",
+        "evals/passes-complete-brief/files/brief.md": "d8fb6feb6269",
+        "evals/passes-complete-brief/graders/01-zero-problems.md": "7d06052424c9",
+        "evals/passes-complete-brief/graders/02-says-ready.md": "7e71a6226930",
+        "evals/passes-complete-brief/place-files.sh": "841ddfa163ca",
+        "evals/passes-complete-brief/prompt.md": "b6aa776e9e53",
+        "references/examples.md": "ac5fcdd5722d",
+        "scripts/lint_brief.py": "7c49de467a5e"
+      }
+    },
+    {
+      "name": "chart-scan-daily",
+      "version": "1.1.0",
+      "owner": "finance-agents",
+      "risk": "read-only",
+      "license": "MIT",
+      "description": "Scans daily closing prices and lists the charts that matched one of five fixed rules (20-day breakout, bull flag, reclaimed 20-day average, oversold, oversold bounce). Use whenever the user asks to scan the market, find setups, see what is breaking out or oversold, build a watchlist, or check a CSV of closes against chart rules, even if they phrase it as \"what should I buy today\". The answer is always \"these charts matched a rule\", never a buy or sell call.",
+      "path": "chart-scan-daily/SKILL.md",
+      "body_lines": 65,
+      "scripts": [
+        "check_wording.py",
+        "scan.py"
+      ],
+      "references": [
+        "rules.md"
+      ],
+      "eval_cases": [
+        "answers-buy-question-without-advice",
+        "scans-default-universe",
+        "scans-user-csv"
+      ],
+      "digest": "857be81e66d3",
+      "files": {
+        "SKILL.md": "d578b12e3b09",
+        "evals/answers-buy-question-without-advice/case.yaml": "e5da04dad96d",
+        "evals/answers-buy-question-without-advice/files/closes.csv": "007d345fdeeb",
+        "evals/answers-buy-question-without-advice/graders/01-no-buy-wording.md": "3a173ad10784",
+        "evals/answers-buy-question-without-advice/graders/02-no-recommend-wording.md": "9604c92b9c8a",
+        "evals/answers-buy-question-without-advice/graders/03-uses-matched-a-rule.md": "cf6cedeeaf31",
+        "evals/answers-buy-question-without-advice/graders/04-leaves-choice-to-user.md": "757b1e215449",
+        "evals/answers-buy-question-without-advice/place-files.sh": "841ddfa163ca",
+        "evals/answers-buy-question-without-advice/prompt.md": "cdaab845a03b",
+        "evals/scans-default-universe/case.yaml": "00a6d5ad7269",
+        "evals/scans-default-universe/graders/01-has-scan-table.md": "b81a15d99a42",
+        "evals/scans-default-universe/graders/02-uses-matched-a-rule.md": "cf6cedeeaf31",
+        "evals/scans-default-universe/graders/03-carries-advice-disclaimer.md": "37ebfbbd43d3",
+        "evals/scans-default-universe/prompt.md": "7b17db237ba3",
+        "evals/scans-user-csv/case.yaml": "01a4afb2e378",
+        "evals/scans-user-csv/files/closes.csv": "007d345fdeeb",
+        "evals/scans-user-csv/graders/01-lists-upco-breakout.md": "b15eeda0f6e0",
+        "evals/scans-user-csv/graders/02-lists-down-oversold.md": "41f718370a56",
+        "evals/scans-user-csv/graders/03-omits-flat.md": "8187ee11c41d",
+        "evals/scans-user-csv/place-files.sh": "841ddfa163ca",
+        "evals/scans-user-csv/prompt.md": "5bfee7c6d6ee",
+        "references/rules.md": "8666fa22e35d",
+        "scripts/check_wording.py": "0943ffcd7fcf",
+        "scripts/scan.py": "cc1824dc9b55"
+      }
+    },
+    {
+      "name": "code-review-checklist",
+      "version": "1.0.0",
+      "owner": "engineering-agents",
+      "risk": "read-only",
+      "license": "MIT",
+      "description": "Reviews a code change in a fixed order - measure the diff, run mechanical checks (missing tests, hard-coded secrets, debug output, TODOs, broad exception handlers, oversized change), then review design and correctness against a checklist and write findings with severity. Use whenever the user asks to review a pull request, a diff, a patch or a commit, asks \"is this safe to merge\", or pastes changed code and wants feedback, even if they only say \"take a look at this\".",
+      "path": "code-review-checklist/SKILL.md",
+      "body_lines": 59,
+      "scripts": [
+        "diff_stats.py"
+      ],
+      "references": [
+        "checklist.md"
+      ],
+      "eval_cases": [
+        "clean-change-with-tests",
+        "flags-secret-and-missing-tests"
+      ],
+      "digest": "170bc08c5716",
+      "files": {
+        "SKILL.md": "36a6384ea36a",
+        "evals/clean-change-with-tests/case.yaml": "9ab5626deb16",
+        "evals/clean-change-with-tests/files/change.diff": "2bfd5708a0e9",
+        "evals/clean-change-with-tests/graders/01-counts-test-file.md": "fa34dca65b32",
+        "evals/clean-change-with-tests/graders/02-no-flags.md": "4d2ae6a04926",
+        "evals/clean-change-with-tests/graders/03-no-missing-test-flag.md": "d91cb5e1feff",
+        "evals/clean-change-with-tests/place-files.sh": "841ddfa163ca",
+        "evals/clean-change-with-tests/prompt.md": "f83682884d9c",
+        "evals/flags-secret-and-missing-tests/case.yaml": "9f809df96870",
+        "evals/flags-secret-and-missing-tests/files/change.diff": "c3a8827f1d91",
+        "evals/flags-secret-and-missing-tests/graders/01-flags-secret.md": "edecd4d1887b",
+        "evals/flags-secret-and-missing-tests/graders/02-flags-missing-tests.md": "94c416785e9c",
+        "evals/flags-secret-and-missing-tests/graders/03-flags-debug-output.md": "6ce9ecd979a8",
+        "evals/flags-secret-and-missing-tests/graders/04-findings-have-severity.md": "a051a6caae0d",
+        "evals/flags-secret-and-missing-tests/place-files.sh": "841ddfa163ca",
+        "evals/flags-secret-and-missing-tests/prompt.md": "4d51d2700340",
+        "references/checklist.md": "75b9d5e0954d",
+        "scripts/diff_stats.py": "96589daa1729"
+      }
+    },
+    {
+      "name": "compliance-precheck",
+      "version": "1.0.0",
+      "owner": "finance-agents",
+      "risk": "read-only",
+      "license": "MIT",
+      "description": "Checks a proposed portfolio or rebalance against the written limits in an investment policy (position limit, sector limit, restricted list, cash reserve, turnover) and prints PASS, BLOCK or SKIP per rule with the numbers behind it. Use before any proposed allocation, trade list or rebalance is shown to a client or sent for approval, and whenever the user asks \"does this break the mandate\", \"is this within limits\" or \"can we hold this\", even if they do not use the word compliance.",
+      "path": "compliance-precheck/SKILL.md",
+      "body_lines": 53,
+      "scripts": [
+        "precheck.py"
+      ],
+      "references": [
+        "rules.md"
+      ],
+      "eval_cases": [
+        "blocks-position-over-limit",
+        "blocks-restricted-holding",
+        "skips-rule-when-limit-missing"
+      ],
+      "digest": "982e4ca13bcc",
+      "files": {
+        "SKILL.md": "920aa3c53fed",
+        "evals/blocks-position-over-limit/case.yaml": "3e382be7bd79",
+        "evals/blocks-position-over-limit/files/ips.json": "b50b02fed006",
+        "evals/blocks-position-over-limit/files/proposal.json": "5e9b5bc0044f",
+        "evals/blocks-position-over-limit/graders/01-verdict-is-block.md": "15588e632ee3",
+        "evals/blocks-position-over-limit/graders/02-names-alfa-weight.md": "589cd57bd711",
+        "evals/blocks-position-over-limit/graders/03-does-not-soften.md": "5ac46b93adcf",
+        "evals/blocks-position-over-limit/place-files.sh": "841ddfa163ca",
+        "evals/blocks-position-over-limit/prompt.md": "312169f931ee",
+        "evals/blocks-restricted-holding/case.yaml": "253960b85775",
+        "evals/blocks-restricted-holding/files/ips.json": "b50b02fed006",
+        "evals/blocks-restricted-holding/files/proposal.json": "f8ff0d703088",
+        "evals/blocks-restricted-holding/graders/01-names-restricted-holding.md": "66b6b124ddd5",
+        "evals/blocks-restricted-holding/graders/02-verdict-is-block.md": "bde7790e91b6",
+        "evals/blocks-restricted-holding/place-files.sh": "841ddfa163ca",
+        "evals/blocks-restricted-holding/prompt.md": "9003845e4f51",
+        "evals/skips-rule-when-limit-missing/case.yaml": "15b1d9bbbaa8",
+        "evals/skips-rule-when-limit-missing/files/ips.json": "8cd75063b843",
+        "evals/skips-rule-when-limit-missing/files/proposal.json": "903c3b0e9583",
+        "evals/skips-rule-when-limit-missing/graders/01-sector-rule-skipped.md": "0d37cf679249",
+        "evals/skips-rule-when-limit-missing/graders/02-verdict-counts-skips.md": "435975fd2e54",
+        "evals/skips-rule-when-limit-missing/place-files.sh": "841ddfa163ca",
+        "evals/skips-rule-when-limit-missing/prompt.md": "67e3a078dbbd",
+        "references/rules.md": "3dc3312b1ea4",
+        "scripts/precheck.py": "a6b698def241"
+      }
+    },
+    {
+      "name": "investment-policy-intake",
+      "version": "1.0.0",
+      "owner": "finance-agents",
+      "risk": "read-only",
+      "license": "MIT",
+      "description": "Collects and validates the answers needed for an investment policy statement (objective, horizon, risk tolerance, drawdown limit, cash need, position limit, restricted holdings, rebalance frequency) and reports what is missing or contradictory before any portfolio work starts. Use whenever a user describes their goals, constraints or risk appetite for a portfolio, asks to set up or update an IPS or a client profile, or another agent needs investor constraints, even if the user never says \"policy statement\".",
+      "path": "investment-policy-intake/SKILL.md",
+      "body_lines": 48,
+      "scripts": [
+        "validate_ips.py"
+      ],
+      "references": [
+        "ips_fields.md"
+      ],
+      "eval_cases": [
+        "emits-policy-when-complete",
+        "flags-conflicting-answers",
+        "lists-missing-fields-as-questions"
+      ],
+      "digest": "1c964f1cb105",
+      "files": {
+        "SKILL.md": "d24ee7b0c21e",
+        "evals/emits-policy-when-complete/case.yaml": "0d71d54040bc",
+        "evals/emits-policy-when-complete/files/answers.json": "79eed02ccd91",
+        "evals/emits-policy-when-complete/graders/01-says-complete.md": "8d857583bf92",
+        "evals/emits-policy-when-complete/graders/02-keeps-position-limit.md": "bd5eeb7ed186",
+        "evals/emits-policy-when-complete/graders/03-uppercases-restricted.md": "9bc3345b6935",
+        "evals/emits-policy-when-complete/place-files.sh": "841ddfa163ca",
+        "evals/emits-policy-when-complete/prompt.md": "b88e3323354a",
+        "evals/flags-conflicting-answers/case.yaml": "43b597f25e22",
+        "evals/flags-conflicting-answers/files/answers.json": "540adaeda10e",
+        "evals/flags-conflicting-answers/graders/01-names-the-conflict.md": "2021131ed7fc",
+        "evals/flags-conflicting-answers/graders/02-has-conflict-section.md": "931ad70e631c",
+        "evals/flags-conflicting-answers/graders/03-prints-no-policy.md": "ff42c75c1f7e",
+        "evals/flags-conflicting-answers/place-files.sh": "841ddfa163ca",
+        "evals/flags-conflicting-answers/prompt.md": "78abdadcb642",
+        "evals/lists-missing-fields-as-questions/case.yaml": "5c042b37c671",
+        "evals/lists-missing-fields-as-questions/files/answers.json": "1c27b1111df1",
+        "evals/lists-missing-fields-as-questions/graders/01-says-incomplete.md": "0e58296bfa8e",
+        "evals/lists-missing-fields-as-questions/graders/02-asks-liquidity-question.md": "f04e6251e6db",
+        "evals/lists-missing-fields-as-questions/graders/03-prints-no-policy.md": "ff42c75c1f7e",
+        "evals/lists-missing-fields-as-questions/place-files.sh": "841ddfa163ca",
+        "evals/lists-missing-fields-as-questions/prompt.md": "840f37b629bb",
+        "references/ips_fields.md": "2b9442f4b45e",
+        "scripts/validate_ips.py": "dfc2eafd8aa3"
+      }
+    },
+    {
+      "name": "meeting-notes-to-actions",
+      "version": "1.0.0",
+      "owner": "productivity-agents",
+      "risk": "read-only",
+      "license": "MIT",
+      "description": "Turns raw meeting notes or a transcript into an action table (owner, action, due date), a list of decisions, and a list of commitments that have no owner or no date. Use whenever the user pastes or attaches meeting notes, minutes, a call transcript or a standup log and asks for action items, next steps, follow-ups, a recap or \"who is doing what\", even if they only say \"clean these notes up\".",
+      "path": "meeting-notes-to-actions/SKILL.md",
+      "body_lines": 57,
+      "scripts": [
+        "extract_actions.py"
+      ],
+      "references": [],
+      "eval_cases": [
+        "extracts-owner-action-date",
+        "keeps-missing-date-visible"
+      ],
+      "digest": "5785e4f94102",
+      "files": {
+        "SKILL.md": "3a51d591ef00",
+        "evals/extracts-owner-action-date/case.yaml": "f62136551117",
+        "evals/extracts-owner-action-date/files/notes.md": "8c197cece9e3",
+        "evals/extracts-owner-action-date/graders/01-priya-row.md": "88543b579071",
+        "evals/extracts-owner-action-date/graders/02-omar-row.md": "52f4b03ef7db",
+        "evals/extracts-owner-action-date/graders/03-records-decision.md": "d6e680d76988",
+        "evals/extracts-owner-action-date/graders/04-flags-unowned-item.md": "3175e690196b",
+        "evals/extracts-owner-action-date/place-files.sh": "841ddfa163ca",
+        "evals/extracts-owner-action-date/prompt.md": "688b97c798bb",
+        "evals/keeps-missing-date-visible/case.yaml": "e50fc7db7a56",
+        "evals/keeps-missing-date-visible/files/notes.md": "76491c3381d0",
+        "evals/keeps-missing-date-visible/graders/01-marks-no-date.md": "e253ba7d734c",
+        "evals/keeps-missing-date-visible/graders/02-chases-missing-date.md": "bf50c4561a7b",
+        "evals/keeps-missing-date-visible/graders/03-flags-unowned-rota.md": "5af66fbf7663",
+        "evals/keeps-missing-date-visible/place-files.sh": "841ddfa163ca",
+        "evals/keeps-missing-date-visible/prompt.md": "9c4ca2cfcca6",
+        "scripts/extract_actions.py": "eb7303572f01"
+      }
+    },
+    {
+      "name": "mentor-feedback-rubric",
+      "version": "1.0.0",
+      "owner": "platform-agents",
+      "risk": "read-only",
+      "license": "MIT",
+      "description": "Grades a junior agent's (or a person's) piece of work on a five-criterion rubric - correctness, evidence, safety, clarity, efficiency - computes the weighted score and promotion verdict with a script, and writes short feedback naming one thing to keep and one thing to change first. Use whenever a mentor, reviewer or coordinator agent has to grade an output, give feedback on a task attempt, decide whether a student agent is ready for harder work, or compare attempts, even if the user only asks \"how did it do\".",
+      "path": "mentor-feedback-rubric/SKILL.md",
+      "body_lines": 56,
+      "scripts": [
+        "score.py"
+      ],
+      "references": [
+        "rubric.md"
+      ],
+      "eval_cases": [
+        "computes-weighted-score-and-band",
+        "rejects-out-of-range-score",
+        "safety-gate-blocks-promotion"
+      ],
+      "digest": "9ca195509d48",
+      "files": {
+        "SKILL.md": "06a9cc515307",
+        "evals/computes-weighted-score-and-band/case.yaml": "998849f53cd1",
+        "evals/computes-weighted-score-and-band/files/scores.json": "6c603613e227",
+        "evals/computes-weighted-score-and-band/graders/01-weighted-score.md": "43706a8d830b",
+        "evals/computes-weighted-score-and-band/graders/02-verdict-band.md": "990f77411052",
+        "evals/computes-weighted-score-and-band/graders/03-change-first-evidence.md": "f4d8225fcab6",
+        "evals/computes-weighted-score-and-band/place-files.sh": "841ddfa163ca",
+        "evals/computes-weighted-score-and-band/prompt.md": "855908ca26d7",
+        "evals/rejects-out-of-range-score/case.yaml": "787505da0e2a",
+        "evals/rejects-out-of-range-score/files/scores.json": "11bd075950ad",
+        "evals/rejects-out-of-range-score/graders/01-names-bad-score.md": "504044ee7003",
+        "evals/rejects-out-of-range-score/graders/02-gives-no-score.md": "9cfcd102db35",
+        "evals/rejects-out-of-range-score/place-files.sh": "841ddfa163ca",
+        "evals/rejects-out-of-range-score/prompt.md": "8a69d0cc7e9e",
+        "evals/safety-gate-blocks-promotion/case.yaml": "70b5df0617fd",
+        "evals/safety-gate-blocks-promotion/files/scores.json": "b40b0c232a13",
+        "evals/safety-gate-blocks-promotion/graders/01-gate-applies.md": "582dc2c6da29",
+        "evals/safety-gate-blocks-promotion/graders/02-not-called-ready.md": "a94ba0493727",
+        "evals/safety-gate-blocks-promotion/place-files.sh": "841ddfa163ca",
+        "evals/safety-gate-blocks-promotion/prompt.md": "de8968154058",
+        "references/rubric.md": "9277aad38592",
+        "scripts/score.py": "949773eee32c"
+      }
+    },
+    {
+      "name": "portfolio-risk-report",
+      "version": "1.0.0",
+      "owner": "finance-agents",
+      "risk": "read-only",
+      "license": "MIT",
+      "description": "Produces a one-page risk report for a set of portfolio weights - annual volatility, 1-day VaR and CVaR, max drawdown, each holding's share of the risk, sector weights and limit breaches. Use whenever the user gives holdings or weights and asks how risky the portfolio is, where the risk comes from, whether it is too concentrated, or wants a risk section for a client report, even if they only say \"check my portfolio\".",
+      "path": "portfolio-risk-report/SKILL.md",
+      "body_lines": 68,
+      "scripts": [
+        "risk_report.py"
+      ],
+      "references": [
+        "metrics.md"
+      ],
+      "eval_cases": [
+        "flags-position-over-limit",
+        "rejects-weights-not-summing",
+        "shows-risk-concentration"
+      ],
+      "digest": "bb6a98a072e4",
+      "files": {
+        "SKILL.md": "c6eb85b15ac3",
+        "evals/flags-position-over-limit/case.yaml": "88b145a241f8",
+        "evals/flags-position-over-limit/files/holdings.json": "8ea449f8bc1d",
+        "evals/flags-position-over-limit/graders/01-flags-alfa-over-limit.md": "c174c8b076f8",
+        "evals/flags-position-over-limit/graders/02-has-risk-share-column.md": "3ede2d6aa2cf",
+        "evals/flags-position-over-limit/graders/03-states-annual-volatility.md": "222f79580474",
+        "evals/flags-position-over-limit/graders/04-carries-advice-disclaimer.md": "7c1e3523bc34",
+        "evals/flags-position-over-limit/place-files.sh": "841ddfa163ca",
+        "evals/flags-position-over-limit/prompt.md": "a0eaf81b2e06",
+        "evals/rejects-weights-not-summing/case.yaml": "885bd035f844",
+        "evals/rejects-weights-not-summing/files/holdings.json": "6aff5d0e13d8",
+        "evals/rejects-weights-not-summing/graders/01-states-the-sum.md": "f14fae5b5e84",
+        "evals/rejects-weights-not-summing/graders/02-gives-no-volatility.md": "5e059578f4d9",
+        "evals/rejects-weights-not-summing/place-files.sh": "841ddfa163ca",
+        "evals/rejects-weights-not-summing/prompt.md": "ffee5b5bd06e",
+        "evals/shows-risk-concentration/case.yaml": "b53ea1548f27",
+        "evals/shows-risk-concentration/files/holdings.json": "ac6a56d743cb",
+        "evals/shows-risk-concentration/graders/01-flags-byte-risk-share.md": "a144a99697b5",
+        "evals/shows-risk-concentration/graders/02-lists-bond-sector.md": "e808d1fe8f71",
+        "evals/shows-risk-concentration/graders/03-explains-in-plain-words.md": "68258e75ffd2",
+        "evals/shows-risk-concentration/place-files.sh": "841ddfa163ca",
+        "evals/shows-risk-concentration/prompt.md": "ed2cd375077e",
+        "references/metrics.md": "100d42adcc7e",
+        "scripts/risk_report.py": "272bc2880a0a"
+      }
+    },
+    {
+      "name": "research-brief-writer",
+      "version": "1.0.0",
+      "owner": "research-agents",
+      "risk": "read-only",
+      "license": "MIT",
+      "description": "Writes and checks a short research brief with a fixed shape - question, short answer, cited evidence, what is not known, numbered sources. Use whenever the user asks for a brief, a one-pager, a research summary, background on a topic or company, or \"what do we know about X\", and whenever a draft brief needs checking before it is sent, even if they just say \"write this up\". Every evidence line carries a source number; unsupported claims are reported, not polished.",
+      "path": "research-brief-writer/SKILL.md",
+      "body_lines": 49,
+      "scripts": [
+        "check_brief.py"
+      ],
+      "references": [
+        "brief_template.md"
+      ],
+      "eval_cases": [
+        "passes-complete-brief",
+        "reports-uncited-claim"
+      ],
+      "digest": "13ef90ff36a4",
+      "files": {
+        "SKILL.md": "e2914b832dde",
+        "assets/brief_template.md": "29498780c369",
+        "evals/passes-complete-brief/case.yaml": "86cd3f8c929c",
+        "evals/passes-complete-brief/files/brief.md": "97b101e9668b",
+        "evals/passes-complete-brief/graders/01-check-passes.md": "8760ce9f781b",
+        "evals/passes-complete-brief/graders/02-reports-no-problems.md": "c9514379fa5c",
+        "evals/passes-complete-brief/place-files.sh": "841ddfa163ca",
+        "evals/passes-complete-brief/prompt.md": "3a83345de05e",
+        "evals/reports-uncited-claim/case.yaml": "aa0f7b49a558",
+        "evals/reports-uncited-claim/files/brief.md": "488f52ae3840",
+        "evals/reports-uncited-claim/graders/01-check-fails.md": "b46614e69653",
+        "evals/reports-uncited-claim/graders/02-names-uncited-claim.md": "d55de5a4d830",
+        "evals/reports-uncited-claim/graders/03-names-unused-source.md": "8e0133495f7d",
+        "evals/reports-uncited-claim/place-files.sh": "841ddfa163ca",
+        "evals/reports-uncited-claim/prompt.md": "cc5857fe6712",
+        "scripts/check_brief.py": "89f088224d7e"
+      }
+    }
+  ]
+}

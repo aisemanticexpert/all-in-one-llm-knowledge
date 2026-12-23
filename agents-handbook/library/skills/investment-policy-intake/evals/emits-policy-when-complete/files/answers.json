@@ -1,0 +1,12 @@
+{
+  "objective": "balanced",
+  "horizon_years": 15,
+  "risk_tolerance": "medium",
+  "max_drawdown_pct": 20,
+  "liquidity_need_pct": 5,
+  "max_position_pct": 20,
+  "rebalance": "quarterly",
+  "restricted": [
+    "oilx"
+  ]
+}

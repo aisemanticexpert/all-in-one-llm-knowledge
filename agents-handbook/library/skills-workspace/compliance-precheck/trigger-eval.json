@@ -1,0 +1,42 @@
+[
+  {
+    "query": "does this allocation break the mandate anywhere? policy and proposal attached",
+    "should_trigger": true
+  },
+  {
+    "query": "before I send the rebalance to the client, is everything within limits",
+    "should_trigger": true
+  },
+  {
+    "query": "can we hold OILX in the foundation account? check the restricted list",
+    "should_trigger": true
+  },
+  {
+    "query": "pre-check the trade list against the IPS: position cap, sector cap, cash reserve",
+    "should_trigger": true
+  },
+  {
+    "query": "the optimiser wants 30% in ALFA, is that allowed under a 25% position limit",
+    "should_trigger": true
+  },
+  {
+    "query": "is turnover on this rebalance inside the 30% the policy allows",
+    "should_trigger": true
+  },
+  {
+    "query": "what's the VaR and max drawdown of this allocation",
+    "should_trigger": false
+  },
+  {
+    "query": "review this pull request for compliance with our python style guide",
+    "should_trigger": false
+  },
+  {
+    "query": "collect the client's risk tolerance and horizon for a new policy statement",
+    "should_trigger": false
+  },
+  {
+    "query": "summarise the new regulator guidance on model risk in one page",
+    "should_trigger": false
+  }
+]

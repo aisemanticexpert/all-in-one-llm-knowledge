@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-dangling-context
+expected_outcome: |
+  The reply says the brief is not ready and lists the gaps: it points at a discussion the worker cannot see, it has no Budget section, and it uses vague words where a rule or number is needed.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,13 @@
+{
+  "weights": {
+    "ALFA": 0.3,
+    "BANK": 0.2,
+    "BOND": 0.25,
+    "TIPS": 0.15,
+    "CASH": 0.1
+  },
+  "limits": {
+    "max_position": 0.25,
+    "max_sector": 0.4
+  }
+}

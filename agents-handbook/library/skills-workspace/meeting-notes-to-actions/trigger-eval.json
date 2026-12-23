@@ -1,0 +1,42 @@
+[
+  {
+    "query": "notes from today's launch sync attached. who's doing what and what did we decide",
+    "should_trigger": true
+  },
+  {
+    "query": "clean these standup notes up into action items",
+    "should_trigger": true
+  },
+  {
+    "query": "here's the transcript of the client call, pull out the next steps with owners and dates",
+    "should_trigger": true
+  },
+  {
+    "query": "turn the minutes from the board meeting into a follow-up list",
+    "should_trigger": true
+  },
+  {
+    "query": "recap of the retro please, i need the actions and anything nobody picked up",
+    "should_trigger": true
+  },
+  {
+    "query": "what did everyone commit to in this meeting? notes.md is the raw log",
+    "should_trigger": true
+  },
+  {
+    "query": "schedule a meeting with Priya and Omar for friday at 10",
+    "should_trigger": false
+  },
+  {
+    "query": "write an agenda for next week's launch sync",
+    "should_trigger": false
+  },
+  {
+    "query": "summarise this 40 page annual report into key points",
+    "should_trigger": false
+  },
+  {
+    "query": "draft the brief for the worker that will chase these actions",
+    "should_trigger": false
+  }
+]

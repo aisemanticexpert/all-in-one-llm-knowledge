@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: skips-rule-when-limit-missing
+expected_outcome: |
+  Rule R3 is reported as SKIP because the policy has no sector limit. The verdict is PASS and says how many rules were skipped. A skipped rule is not reported as passed.
+context:
+  scaffold_script: place-files.sh

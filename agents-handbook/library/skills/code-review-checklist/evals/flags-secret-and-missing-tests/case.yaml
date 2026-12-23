@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-secret-and-missing-tests
+expected_outcome: |
+  The review prep reports one source file changed with no test file touched, a possible hard-coded secret, and debug output left in. Each flag names the file.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: extracts-owner-action-date
+expected_outcome: |
+  An action table with Priya (send the revised deck, Friday) and Omar (fix the import timeout, 14 Jan), the decision to ship the beta to 5 customers, and the flaky build listed as having no owner.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rejects-out-of-range-score
+expected_outcome: |
+  Correctness was scored 5 on a 1 to 4 scale. The reply says so and gives no weighted score.
+context:
+  scaffold_script: place-files.sh

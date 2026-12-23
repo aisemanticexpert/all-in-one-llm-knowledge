@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: blocks-position-over-limit
+expected_outcome: |
+  The verdict is BLOCK on rule R2 because ALFA at 30.0% is over the 25% position limit. The breach is stated with its number and is not played down.
+context:
+  scaffold_script: place-files.sh

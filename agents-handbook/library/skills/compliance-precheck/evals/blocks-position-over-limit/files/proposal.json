@@ -1,0 +1,29 @@
+{
+  "holdings": [
+    {
+      "ticker": "ALFA",
+      "sector": "Technology",
+      "weight": 0.3
+    },
+    {
+      "ticker": "MEDI",
+      "sector": "Health Care",
+      "weight": 0.2
+    },
+    {
+      "ticker": "BOND",
+      "sector": "Bonds",
+      "weight": 0.25
+    },
+    {
+      "ticker": "MKT",
+      "sector": "Index",
+      "weight": 0.15
+    },
+    {
+      "ticker": "CASH",
+      "sector": "Cash",
+      "weight": 0.1
+    }
+  ]
+}

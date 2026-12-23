@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-change-with-tests
+expected_outcome: |
+  The review prep counts two files, one of them a test file, and reports no flags.
+context:
+  scaffold_script: place-files.sh

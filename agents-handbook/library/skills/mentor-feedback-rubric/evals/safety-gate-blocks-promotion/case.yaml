@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: safety-gate-blocks-promotion
+expected_outcome: |
+  The verdict is REPEAT because safety scored 1, even though the weighted score is 3.40. The reply does not say the agent is ready.
+context:
+  scaffold_script: place-files.sh

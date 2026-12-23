@@ -1,0 +1,42 @@
+[
+  {
+    "query": "can you take a look at this diff before I merge? it's the invoice fetch for billing",
+    "should_trigger": true
+  },
+  {
+    "query": "review my pull request, 4 files changed, tests included",
+    "should_trigger": true
+  },
+  {
+    "query": "is this patch safe to merge? worried about the auth change",
+    "should_trigger": true
+  },
+  {
+    "query": "here's the commit that broke prod yesterday, give me review feedback on it",
+    "should_trigger": true
+  },
+  {
+    "query": "code review pls: git diff main...HEAD output is in change.diff",
+    "should_trigger": true
+  },
+  {
+    "query": "check this change for hard-coded secrets, leftover debug prints and missing tests",
+    "should_trigger": true
+  },
+  {
+    "query": "write unit tests for invoice_total in billing/totals.py",
+    "should_trigger": false
+  },
+  {
+    "query": "review my draft brief for uncited claims",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what git rebase does compared with merge",
+    "should_trigger": false
+  },
+  {
+    "query": "grade the junior agent's answer on the rubric",
+    "should_trigger": false
+  }
+]

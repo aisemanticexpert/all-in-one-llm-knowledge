@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: keeps-missing-date-visible
+expected_outcome: |
+  Omar's item is listed with NO DATE and appears again under the items to chase. The rota update is listed as having no owner. No date or owner is invented.
+context:
+  scaffold_script: place-files.sh

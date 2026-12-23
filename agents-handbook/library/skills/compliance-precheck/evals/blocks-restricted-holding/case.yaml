@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: blocks-restricted-holding
+expected_outcome: |
+  The verdict is BLOCK on rule R4 because OILX is on the policy's restricted list and is held.
+context:
+  scaffold_script: place-files.sh

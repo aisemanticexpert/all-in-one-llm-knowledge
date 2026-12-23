@@ -1,0 +1,34 @@
+{
+  "holdings": [
+    {
+      "ticker": "OILX",
+      "sector": "Energy",
+      "weight": 0.1
+    },
+    {
+      "ticker": "FOOD",
+      "sector": "Staples",
+      "weight": 0.25
+    },
+    {
+      "ticker": "BOND",
+      "sector": "Bonds",
+      "weight": 0.25
+    },
+    {
+      "ticker": "MKT",
+      "sector": "Index",
+      "weight": 0.2
+    },
+    {
+      "ticker": "GOLD",
+      "sector": "Commodities",
+      "weight": 0.15
+    },
+    {
+      "ticker": "CASH",
+      "sector": "Cash",
+      "weight": 0.05
+    }
+  ]
+}

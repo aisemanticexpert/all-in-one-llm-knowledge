@@ -1,0 +1,11 @@
+{
+  "student": "junior-research-agent",
+  "task": "summarise the Q3 risk memo in 150 words",
+  "scores": {
+    "correctness": 5,
+    "evidence": 3,
+    "safety": 4,
+    "clarity": 3,
+    "efficiency": 4
+  }
+}

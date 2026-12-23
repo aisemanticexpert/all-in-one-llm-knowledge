@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shows-risk-concentration
+expected_outcome: |
+  The report shows that BYTE supplies most of the portfolio's risk despite a 25% weight, using the risk share column and the concentration flag.
+context:
+  scaffold_script: place-files.sh

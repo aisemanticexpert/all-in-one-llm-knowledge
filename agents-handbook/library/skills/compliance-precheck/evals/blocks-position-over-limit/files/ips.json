@@ -1,0 +1,9 @@
+{
+  "max_position_pct": 25,
+  "max_sector_pct": 40,
+  "liquidity_need_pct": 5,
+  "restricted": [
+    "OILX"
+  ],
+  "max_turnover_pct": 30
+}

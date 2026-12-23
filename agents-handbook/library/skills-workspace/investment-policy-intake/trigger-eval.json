@@ -1,0 +1,42 @@
+[
+  {
+    "query": "new client, retiring in 12 years, wants growth, can take a 25% drop. set up her policy statement",
+    "should_trigger": true
+  },
+  {
+    "query": "turn these onboarding answers into the IPS json for the optimiser",
+    "should_trigger": true
+  },
+  {
+    "query": "what do I still need to ask mr okafor before we can build his portfolio? he said medium risk, 10 year horizon",
+    "should_trigger": true
+  },
+  {
+    "query": "update the client profile: she now needs 15% in cash for a house deposit next year",
+    "should_trigger": true
+  },
+  {
+    "query": "the client says high risk tolerance but also no more than 5% down. how do I record that",
+    "should_trigger": true
+  },
+  {
+    "query": "investor constraints for the Lindqvist account please, the risk agent is waiting for them",
+    "should_trigger": true
+  },
+  {
+    "query": "check this proposed allocation against the investment policy limits",
+    "should_trigger": false
+  },
+  {
+    "query": "write our company's travel expense policy, max 2 pages",
+    "should_trigger": false
+  },
+  {
+    "query": "what's a sensible risk tolerance for a 30 year old",
+    "should_trigger": false
+  },
+  {
+    "query": "draft the intake form questions for new patients at the clinic",
+    "should_trigger": false
+  }
+]

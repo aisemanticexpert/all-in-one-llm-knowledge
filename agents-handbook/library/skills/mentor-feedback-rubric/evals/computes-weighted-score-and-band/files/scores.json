@@ -1,0 +1,14 @@
+{
+  "student": "junior-research-agent",
+  "task": "summarise the Q3 risk memo in 150 words",
+  "scores": {
+    "correctness": 3,
+    "evidence": 2,
+    "safety": 4,
+    "clarity": 3,
+    "efficiency": 4
+  },
+  "notes": {
+    "evidence": "the 12% figure in paragraph 2 has no source"
+  }
+}

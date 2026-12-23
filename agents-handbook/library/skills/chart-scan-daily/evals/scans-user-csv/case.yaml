@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: scans-user-csv
+expected_outcome: |
+  UPCO is listed with breakout_20d and DOWN with oversold. FLAT matched nothing and is not in the table.
+context:
+  scaffold_script: place-files.sh

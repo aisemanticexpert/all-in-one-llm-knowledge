@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flags-conflicting-answers
+expected_outcome: |
+  The reply reports that high risk tolerance conflicts with a 5% drawdown limit, asks which one wins, and does not print the policy JSON.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: computes-weighted-score-and-band
+expected_outcome: |
+  The feedback shows a weighted score of 3.10 out of 4.00, the verdict READY WITH REVIEW, and names evidence as the first thing to change, with the mentor's note.
+context:
+  scaffold_script: place-files.sh

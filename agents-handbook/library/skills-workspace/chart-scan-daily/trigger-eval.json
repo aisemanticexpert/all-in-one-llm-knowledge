@@ -1,0 +1,82 @@
+[
+  {
+    "query": "morning, run the scan and show me which charts are breaking out today",
+    "should_trigger": true
+  },
+  {
+    "query": "can you scan the market for setups before the open? i want the usual five rules",
+    "should_trigger": true
+  },
+  {
+    "query": "build my watchlist for today from the daily closes, anything oversold or bouncing",
+    "should_trigger": true
+  },
+  {
+    "query": "which of the 24 tickers closed above their 20 day high yesterday",
+    "should_trigger": true
+  },
+  {
+    "query": "I exported closes.csv from my broker, 40 sessions for 6 symbols. check them against the breakout and bull flag rules",
+    "should_trigger": true
+  },
+  {
+    "query": "what's oversold right now? RSI under 30 on the daily",
+    "should_trigger": true
+  },
+  {
+    "query": "find me bull flags in the universe, daily chart only",
+    "should_trigger": true
+  },
+  {
+    "query": "did anything reclaim its 20 day moving average on friday's close",
+    "should_trigger": true
+  },
+  {
+    "query": "what should i buy today, give me the scan list",
+    "should_trigger": true
+  },
+  {
+    "query": "pre-market: list every chart that matched a rule and which rule it was",
+    "should_trigger": true
+  },
+  {
+    "query": "write me a python function that computes RSI 14 with wilder smoothing, with unit tests",
+    "should_trigger": false
+  },
+  {
+    "query": "how risky is my portfolio, 30% ALFA 20% BANK 40% BOND 10% cash, what's the VaR",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what a bull flag is and why traders think it works, for a blog post",
+    "should_trigger": false
+  },
+  {
+    "query": "plot the last 60 closes of ALFA as a line chart with a 20 day moving average and save it as png",
+    "should_trigger": false
+  },
+  {
+    "query": "does this rebalance break the 25% position limit in the client's mandate",
+    "should_trigger": false
+  },
+  {
+    "query": "scan this pdf of the annual report and pull out the revenue table",
+    "should_trigger": false
+  },
+  {
+    "query": "backtest a 20 day breakout strategy on MKT over the last 3 years with 5 bps costs",
+    "should_trigger": false
+  },
+  {
+    "query": "my chart component in react won't render the candlesticks, breakpoint at 768px is broken",
+    "should_trigger": false
+  },
+  {
+    "query": "summarise today's market news for my morning note, top 5 headlines",
+    "should_trigger": false
+  },
+  {
+    "query": "set an alert for when BANK closes above 65",
+    "should_trigger": false
+  }
+]

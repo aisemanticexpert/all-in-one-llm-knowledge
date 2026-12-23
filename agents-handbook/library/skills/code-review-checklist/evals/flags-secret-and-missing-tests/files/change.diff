@@ -1,0 +1,15 @@
+diff --git a/billing/client.py b/billing/client.py
+--- a/billing/client.py
++++ b/billing/client.py
+@@ -1,6 +1,12 @@
+ import json
++import urllib.request
+
++password = "hunter2-hunter2-example"
++
+ def fetch_invoice(invoice_id):
+-    return None
++    print("fetching", invoice_id)
++    url = "https://billing.example.test/invoices/" + str(invoice_id)
++    with urllib.request.urlopen(url) as r:
++        return json.load(r)

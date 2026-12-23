@@ -1,0 +1,57 @@
+# Prompt library index. One entry per prompt.
+#   versions: files that exist (vN.md). A version is never edited after release.
+#   labels:   movable pointers. Code asks for a label; this file says which version it gets.
+#             "latest" is not stored: it always means the highest version number.
+# Promote = point a label at a newer version. Roll back = point it at the old one.
+library: agents-handbook-prompts
+schema: 1
+variable_syntax: "{{name}}"
+prompts:
+  coordinator:
+    description: Lead agent that triages, briefs workers, merges hand-backs and decides.
+    role: coordinator
+    versions: [1, 2]
+    labels: {production: 2}
+    for_chapters: [ch25, ch29, portfolio_app]
+  researcher:
+    description: Worker that answers one brief from allowed sources with a cited report.
+    role: worker
+    versions: [1]
+    labels: {production: 1}
+    for_chapters: [ch26, ch29]
+  reviewer:
+    description: Coworker (peer) that reviews a draft inside its speciality.
+    role: coworker
+    versions: [1]
+    labels: {production: 1}
+    for_chapters: [ch27, ch29]
+  mentor:
+    description: Specialist that turns a graded attempt into playbook lessons for a junior agent.
+    role: mentor
+    versions: [1]
+    labels: {production: 1}
+    for_chapters: [ch35, ch37, ch43]
+  grader:
+    description: Judge that scores output against a rubric and returns JSON with evidence.
+    role: grader
+    versions: [1]
+    labels: {production: 1}
+    for_chapters: [ch36, ch40, ch53]
+  intake:
+    description: Collects the client facts an investment policy statement needs. No advice.
+    role: specialist
+    versions: [1, 2]
+    labels: {production: 1, staging: 2}
+    for_chapters: [ch50, portfolio_app]
+  risk_checker:
+    description: Checks a proposed portfolio against written limits with tool-measured numbers.
+    role: specialist
+    versions: [1]
+    labels: {production: 1}
+    for_chapters: [ch50, portfolio_app]
+  report_writer:
+    description: Writes the final report from supplied findings only.
+    role: specialist
+    versions: [1]
+    labels: {production: 1}
+    for_chapters: [ch50, portfolio_app]

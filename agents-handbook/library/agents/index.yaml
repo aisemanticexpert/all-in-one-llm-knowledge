@@ -1,0 +1,241 @@
+# Agent library index. GENERATED from the .md files by
+#   python3 -m chapters.ch29_agent_library --write-index
+# Do not edit by hand: edit the agent file and regenerate.
+library: agents-handbook-agents
+schema: 1
+agents:
+  analyst:
+    description: Worker that turns price data into measured facts, such as return, volatility, drawdown and correlation
+      for one or more tickers, by calling calculation tools.
+    role: worker
+    model: balanced
+    version: 1.0.0
+    versions:
+    - 1.0.0
+    tools:
+    - asset_stats
+    - risk_metrics
+    skills:
+    - portfolio-risk-report
+    tags:
+    - worker
+    - finance
+    - numbers
+    - statistics
+    - analysis
+    file: analyst.md
+  compliance-checker:
+    description: Worker that checks a proposal or a client-facing text against a fixed list of written rules (allowed
+      assets, position caps, required disclaimer, banned wording) and returns pass or fail for each rule with the
+      evidence.
+    role: worker
+    model: balanced
+    version: 1.0.0
+    versions:
+    - 1.0.0
+    tools:
+    - check_compliance
+    skills:
+    - compliance-precheck
+    tags:
+    - finance
+    - compliance
+    - rules
+    - gate
+    - policy
+    - check
+    file: compliance-checker.md
+  coordinator:
+    description: Lead agent that takes a user goal, splits it into briefs, sends each brief to the right worker,
+      merges the hand-backs and gives the final answer.
+    role: coordinator
+    model: strong
+    version: 2.0.0
+    versions:
+    - 2.0.0
+    tools:
+    - find_agent
+    - send_brief
+    - read_board
+    - ask_human
+    skills:
+    - agent-brief-writer
+    tags:
+    - lead
+    - orchestration
+    - planning
+    - routing
+    file: coordinator.md
+  grader:
+    description: Judge that scores one output against a written rubric and returns a score per criterion with the
+      evidence it used.
+    role: grader
+    model: strong
+    version: 1.0.0
+    versions:
+    - 1.0.0
+    tools: []
+    skills:
+    - mentor-feedback-rubric
+    tags:
+    - grader
+    - evaluation
+    - rubric
+    - scoring
+    - judge
+    file: grader.md
+  intake:
+    description: First-contact agent that turns a person's free-text request into a complete, typed profile by asking
+      only for what is missing, such as objective, horizon, risk tolerance and constraints.
+    role: worker
+    model: fast
+    version: 2.0.0
+    versions:
+    - 2.0.0
+    tools:
+    - save_ips
+    skills:
+    - investment-policy-intake
+    tags:
+    - intake
+    - onboarding
+    - profile
+    - questions
+    - forms
+    file: intake.md
+  mentor:
+    description: Specialist that reads a junior agent's graded attempt and writes short lessons for its playbook,
+      each tied to the mistake that caused it.
+    role: mentor
+    model: strong
+    version: 1.0.0
+    versions:
+    - 1.0.0
+    tools:
+    - read_attempt
+    - read_playbook
+    - propose_lesson
+    skills:
+    - mentor-feedback-rubric
+    tags:
+    - mentor
+    - training
+    - teaching
+    - playbook
+    - feedback
+    file: mentor.md
+  report-writer:
+    description: Worker that assembles the final client report from results already on the board (profile, weights,
+      risk figures, compliance verdict) using a fixed section order.
+    role: worker
+    model: balanced
+    version: 1.0.0
+    versions:
+    - 1.0.0
+    tools:
+    - report_facts
+    skills: []
+    tags:
+    - finance
+    - report
+    - writing
+    - client
+    - summary
+    file: report-writer.md
+  researcher:
+    description: Worker that answers one research brief by reading the allowed notes and documents, and returns
+      a short report where every fact carries its source.
+    role: worker
+    model: balanced
+    version: 1.1.0
+    versions:
+    - 1.0.0
+    - 1.1.0
+    tools:
+    - search_notes
+    - read_lines
+    skills:
+    - research-brief-writer
+    tags:
+    - worker
+    - research
+    - reading
+    - sources
+    - citations
+    file: researcher.md
+  reviewer-coworker:
+    description: Peer agent that reviews another agent's draft inside its own speciality (numbers against data,
+      advice wording, missing disclaimer) and returns a verdict with numbered issues.
+    role: coworker
+    model: strong
+    version: 1.0.0
+    versions:
+    - 1.0.0
+    tools:
+    - check_numbers
+    skills: []
+    tags:
+    - coworker
+    - peer
+    - review
+    - critique
+    - quality
+    file: reviewer-coworker.md
+  risk-checker:
+    description: Worker that measures the risk of a proposed set of portfolio weights (volatility, value at risk,
+      drawdown, concentration) and compares each figure with the limits in the profile.
+    role: worker
+    model: balanced
+    version: 1.0.0
+    versions:
+    - 1.0.0
+    tools:
+    - risk_metrics
+    skills:
+    - portfolio-risk-report
+    tags:
+    - finance
+    - risk
+    - limits
+    - volatility
+    - drawdown
+    - check
+    file: risk-checker.md
+  scanner:
+    description: Worker that scans daily price charts for five fixed rules (20-day breakout, bull flag, reclaimed
+      20-day average, oversold, oversold bounce) and returns the charts that match, most traded first.
+    role: worker
+    model: fast
+    version: 1.1.0
+    versions:
+    - 1.1.0
+    tools:
+    - scan_charts
+    skills:
+    - chart-scan-daily
+    tags:
+    - finance
+    - scan
+    - charts
+    - breakout
+    - oversold
+    - watchlist
+    - setups
+    file: scanner.md
+  writer:
+    description: Worker that turns facts supplied in the brief into a short plain-language text for a named reader,
+      such as a paragraph, an email or a summary.
+    role: worker
+    model: fast
+    version: 1.0.0
+    versions:
+    - 1.0.0
+    tools: []
+    skills: []
+    tags:
+    - worker
+    - writing
+    - drafting
+    - summary
+    - plain-language
+    file: writer.md

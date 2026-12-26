@@ -6,7 +6,7 @@ Every program printed in the book is here, chapter by chapter, ready to run, so 
 
 - **Language:** Python 3.11+
 - **Libraries:** the official OpenAI Python SDK, Pydantic, NumPy (plus FastAPI for Chapter 14)
-- **Models (as of September 2026):** `gpt-5.4-nano`, `gpt-5.4-mini`, `gpt-6-sol`, `text-embedding-3-small`. You can change them all in one place, in `llm.py` or `.env`.
+- **Models (as of December 2026):** `gpt-6-luna`, `gpt-5.4-mini`, `gpt-6-sol`, `text-embedding-3-small`. You can change them all in one place, in `llm.py` or `.env`.
 
 ## Contents
 
@@ -163,6 +163,6 @@ Running every example in the book once typically costs well under a few US dolla
 
 ## Licence
 
-The code in this repository is released under the [MIT License](LICENSE). The book's text and illustrations are © 2026 Rajesh Kumar Gupta, all rights reserved. Model names and prices are accurate as of September 2026. Always check your provider's current documentation.
+The code in this repository is released under the [MIT License](LICENSE). The book's text and illustrations are © 2026 Rajesh Kumar Gupta, all rights reserved. Model names and prices are accurate as of December 2026. Always check your provider's current documentation.
 
 Found a bug or have a question? Please open an issue.

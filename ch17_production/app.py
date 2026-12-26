@@ -80,7 +80,7 @@ def handle(user_id: str, order_id: str, reg: Registry, tracer: Tracer) -> str:
                     {"role": "user", "content": f"Where is my order {order_id}?"}]
         while True:
             resp = traced_chat(tracer, model=cfg["model"], messages=messages,
-                               tools=TOOLS)
+                               tools=TOOLS, reasoning_effort="none")
             msg = resp.choices[0].message
             if not msg.tool_calls:
                 answer = msg.content or ""

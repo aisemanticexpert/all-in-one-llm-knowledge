@@ -13,8 +13,8 @@ from contextlib import contextmanager
 from llm import client
 
 log = logging.getLogger("obs")
-# USD per 1M tokens (input, output) - as of September 2026, check the pricing page
-PRICES = {"gpt-5.4-nano": (0.20, 1.25), "gpt-5.4-mini": (0.75, 4.50),
+# USD per 1M tokens (input, output) - as of December 2026, check the pricing page
+PRICES = {"gpt-6-luna": (0.10, 0.50), "gpt-5.4-mini": (0.75, 4.50),
           "gpt-6-sol": (2.00, 10.00)}
 
 

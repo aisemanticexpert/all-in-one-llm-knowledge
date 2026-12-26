@@ -15,8 +15,8 @@ from llm import client, CHEAP_MODEL, MODEL, STRONG_MODEL
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("router")
 
-# USD per 1M tokens (input, output) - as of September 2026; check pricing page!
-PRICES = {CHEAP_MODEL: (0.20, 1.25), MODEL: (0.75, 4.50),
+# USD per 1M tokens (input, output) - as of December 2026; check pricing page!
+PRICES = {CHEAP_MODEL: (0.10, 0.50), MODEL: (0.75, 4.50),
           STRONG_MODEL: (2.00, 10.00)}
 TIERS = [CHEAP_MODEL, MODEL, STRONG_MODEL]          # cheapest first
 CONFIDENT = 0.80                                    # early-exit threshold

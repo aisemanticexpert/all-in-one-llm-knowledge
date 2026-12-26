@@ -17,8 +17,8 @@ load_dotenv()  # reads OPENAI_API_KEY (and optional overrides) from a .env file
 # (429 rate limits, 5xx, timeouts) twice with exponential backoff.
 client = OpenAI(max_retries=2, timeout=60)
 
-# Model tiers (September 2026). Override any of them with environment variables.
-CHEAP_MODEL = os.getenv("OPENAI_CHEAP_MODEL", "gpt-5.4-nano")   # fast, very cheap
+# Model tiers (December 2026). Override any of them with environment variables.
+CHEAP_MODEL = os.getenv("OPENAI_CHEAP_MODEL", "gpt-6-luna")     # fast, very cheap
 MODEL = os.getenv("OPENAI_MODEL", "gpt-5.4-mini")               # default workhorse
 STRONG_MODEL = os.getenv("OPENAI_STRONG_MODEL", "gpt-6-sol")    # hardest tasks
 EMBED_MODEL = os.getenv("OPENAI_EMBED_MODEL", "text-embedding-3-small")
